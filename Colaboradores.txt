@@ -1,0 +1,8 @@
+Carmen;Faxineira
+Cristina;Faxineira
+Isabela;Faxineira
+Laura;Recepcionista
+Luzia;Recepcionista
+Mario;Controlador de acesso
+Miguel;Controlador de acesso
+Sandro;Manobrista
