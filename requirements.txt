@@ -1,14 +1,6 @@
 streamlit
 pandas
 plotly
-Os
-platform
-plotly.express
-streamlit_geolocation
-locale
-base64
-io
-math
-struct
-wave
-streamlit_js_eval
+openpyxl
+streamlit-js-eval
+streamlit-geolocation
