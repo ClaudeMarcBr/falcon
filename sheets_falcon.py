@@ -25,8 +25,9 @@ import streamlit as st
 
 
 def _endereco():
-    url = st.secrets["FALCON_SHEETS_URL"]
-    token = st.secrets["FALCON_SHEETS_TOKEN"]
+    url = st.secrets["https://script.google.com/macros/s/AKfycbyq1ZTo7tPP978cYdu5q2XG54KJoIf07OIAN6a_x_wGWXqtaoPE3nzJlsMjiS7cAqoaiw/exec"
+AKfycbyq1ZTo7tPP978cYdu5q2XG54KJoIf07OIAN6a_x_wGWXqtaoPE3nzJlsMjiS7cAqoaiw"]
+    token = st.secrets["1998@598421#2026"]
     return f"{url}?token={urllib.parse.quote(str(token))}"
 
 
