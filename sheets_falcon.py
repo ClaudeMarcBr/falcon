@@ -25,10 +25,9 @@ import streamlit as st
 
 
 def _endereco():
-    url = st.secrets["https://script.google.com/macros/s/AKfycbyq1ZTo7tPP978cYdu5q2XG54KJoIf07OIAN6a_x_wGWXqtaoPE3nzJlsMjiS7cAqoaiw/exec"]
-    token = st.secrets["1998@598421#2026"]
+    url = st.secrets["FALCON_SHEETS_URL"]
+    token = st.secrets["FALCON_SHEETS_TOKEN"]
     return f"{url}?token={urllib.parse.quote(str(token))}"
-
 
 def carregar_visitas(colunas):
     """Devolve as visitas como DataFrame, com as colunas do programa."""
