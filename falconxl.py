@@ -31,6 +31,8 @@ import io
 import math
 import struct
 import wave
+#importar funções para Google Sheets
+from sheets_falcon import carregar_visitas, salvar_visita
 # configurar o jogo de caracteres para português do Brasil
 try:
     locale.setlocale(locale.LC_COLLATE, "pt_BR.UTF-8")
@@ -80,25 +82,29 @@ colunas = ["Data",
 ]
 
 #Verificar se o arquivo existe, se não existir criar um arquivo csv com as colunas
-if os.path.exists(arquivo):
-    tabela = pd.read_excel(arquivo)
-    print("Arquivo existente carregado.")
-else:
-    tabela = pd.DataFrame(columns=colunas)
-    tabela.to_excel(arquivo, index=False)
-    print("Arquivo criado com uma tabela vazia.")
-from openpyxl import load_workbook
+# if os.path.exists(arquivo):
+#     tabela = pd.read_excel(arquivo)
+#     print("Arquivo existente carregado.")
+# else:
+#     tabela = pd.DataFrame(columns=colunas)
+#     tabela.to_excel(arquivo, index=False)
+#     print("Arquivo criado com uma tabela vazia.")
+# from openpyxl import load_workbook
 
-wb = load_workbook(arquivo)
-ws = wb.active
-# formatar a coluna B (Data) corretamente no Excel para exibir apenas a data, ignorando a hora
-for celula in ws["A"][1:]:  
-    celula.number_format = "dd/mm/yyyy"
-# formatar a coluna B (Hora) corretamente no Excel para exibir apenas hora e minuto, ignorando segundos
-for celula in ws["B"][1:]:  
-    celula.number_format = "hh:mm"
-wb.save(arquivo)
-print(tabela)
+# wb = load_workbook(arquivo)
+# ws = wb.active
+# # formatar a coluna B (Data) corretamente no Excel para exibir apenas a data, ignorando a hora
+# for celula in ws["A"][1:]:  
+#     celula.number_format = "dd/mm/yyyy"
+# # formatar a coluna B (Hora) corretamente no Excel para exibir apenas hora e minuto, ignorando segundos
+# for celula in ws["B"][1:]:  
+#     celula.number_format = "hh:mm"
+# wb.save(arquivo)
+# print(tabela)
+
+
+tabela = carregar_visitas(colunas)
+
 
 # incialzar atributos e carregar banco de dados
 valores_iniciais = {
@@ -127,7 +133,7 @@ valores_iniciais = {
 for chave, valor in valores_iniciais.items():
     if chave not in st.session_state:
         st.session_state[chave] = valor
-tabela = pd.read_excel("visitas.xlsx")
+#tabela = pd.read_excel("visitas.xlsx")
 
 #permitir entrada das informações do formulário de cadastro de visitas na barra lateral
 #colunas: Data,Hora,Supervisor,Condomninio,Funcionario,Observacoes,LimpezaProduto,LimpezaCronograma,LimpezaCondominio(ronda),LimpezaPortaria,Uniforme,FolhaPonto,Cracha,Pendencias,UniformeCondicoes,BarbaFeita
@@ -397,8 +403,9 @@ if login_ok:
             ]
 
     # 6. Adicionar a visita e gravar o Excel
-        tabela.loc[len(tabela)] = nova_visita
-        tabela.to_excel("visitas.xlsx", index=False)
+ #       tabela.loc[len(tabela)] = nova_visita
+ #       tabela.to_excel("visitas.xlsx", index=False)
+        salvar_visita(nova_visita)
 
     # 7. Confirmar o cadastro
         st.toast("Visita cadastrada!", icon="😇")
